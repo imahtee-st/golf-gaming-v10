@@ -1,0 +1,199 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f6f5b">
+    <title>Golf Gaming</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Golf Gaming</p>
+          <h1 id="roundTitle">New round</h1>
+        </div>
+        <div class="top-actions">
+          <span id="saveStatus" class="status-pill">Saved</span>
+          <button id="newRoundBtn" class="icon-btn" type="button" aria-label="Reset round" title="Reset round">R</button>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="App sections">
+        <button class="tab active" data-tab="setup" type="button">Setup</button>
+        <button class="tab" data-tab="score" type="button">Score</button>
+        <button class="tab" data-tab="results" type="button">Results</button>
+        <button class="tab" data-tab="courses" type="button">Courses</button>
+      </nav>
+
+      <section id="setup" class="view active">
+        <div class="section-head">
+          <h2>Round setup</h2>
+          <span id="setupStatus" class="status-pill">3 players</span>
+        </div>
+
+        <label class="field">
+          <span>Round name</span>
+          <input id="roundName" type="text" autocomplete="off">
+        </label>
+
+        <div class="section-head">
+          <h2>Find club / 9-hole course</h2>
+          <span id="courseFilterCount" class="status-pill">0 courses</span>
+        </div>
+        <div class="filter-grid">
+          <label class="field">
+            <span>Country</span>
+            <select id="courseCountryFilter"></select>
+          </label>
+          <label class="field">
+            <span>State / region</span>
+            <select id="courseStateFilter"></select>
+          </label>
+          <label class="field">
+            <span>Alphabet</span>
+            <select id="courseLetterFilter"></select>
+          </label>
+          <label class="field">
+            <span>Club / course</span>
+            <input id="courseSearchFilter" type="search" autocomplete="off" placeholder="Search">
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>1st 9 holes</span>
+            <select id="frontCourse"></select>
+          </label>
+          <label class="field">
+            <span>2nd 9 holes</span>
+            <select id="backCourse"></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Players</span>
+          <input id="playerCount" type="range" min="3" max="6" step="1">
+        </label>
+
+        <div id="playerCards" class="player-list"></div>
+
+        <div class="section-head">
+          <h2>Player vs player strokes</h2>
+          <span class="hint">take = positive</span>
+        </div>
+        <div class="handicap-tabs">
+          <button class="mini-tab active" data-nine="front" type="button">1st 9</button>
+          <button class="mini-tab" data-nine="back" type="button">2nd 9</button>
+        </div>
+        <div id="handicapMatrix" class="matrix"></div>
+      </section>
+
+      <section id="score" class="view">
+        <div class="section-head">
+          <h2>Hole score</h2>
+          <span id="holeMeta" class="status-pill"></span>
+        </div>
+        <div id="holeStepper" class="hole-strip"></div>
+        <div id="scoreCards" class="score-list"></div>
+        <div class="section-head spaced">
+          <h2>Individual score by hole</h2>
+          <span class="hint">tap hole number to edit</span>
+        </div>
+        <div id="scoreSummary" class="score-summary"></div>
+        <div class="sticky-actions">
+          <button id="prevHoleBtn" class="secondary" type="button">Previous</button>
+          <button id="nextHoleBtn" class="primary" type="button">Next hole</button>
+        </div>
+      </section>
+
+      <section id="results" class="view">
+        <div class="section-head">
+          <h2>Settlement</h2>
+          <span id="resultStatus" class="status-pill"></span>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+
+        <div class="section-head spaced">
+          <h2>Full detail report</h2>
+          <button id="printReportBtn" class="small-action" type="button">Print / Share</button>
+        </div>
+        <div id="printReport" class="report-panel"></div>
+
+        <div class="section-head spaced">
+          <h2>Pair matches</h2>
+          <span class="hint">positive means first player wins</span>
+        </div>
+        <div id="pairResults" class="pair-list"></div>
+      </section>
+
+      <section id="courses" class="view">
+        <div class="section-head">
+          <h2>Golf courses</h2>
+          <div class="header-actions">
+            <button id="addNineBtn" class="small-action" type="button">Add 9 to club</button>
+            <button id="addCourseBtn" class="small-action" type="button">Add club</button>
+          </div>
+        </div>
+        <div class="filter-grid">
+          <label class="field">
+            <span>Country</span>
+            <select id="courseCountryFilterEdit"></select>
+          </label>
+          <label class="field">
+            <span>State / region</span>
+            <select id="courseStateFilterEdit"></select>
+          </label>
+          <label class="field">
+            <span>Alphabet</span>
+            <select id="courseLetterFilterEdit"></select>
+          </label>
+          <label class="field">
+            <span>Club / course</span>
+            <input id="courseSearchFilterEdit" type="search" autocomplete="off" placeholder="Search">
+          </label>
+        </div>
+        <div class="section-head compact-head">
+          <h2>Club detail list</h2>
+          <span id="courseLibraryStatus" class="status-pill">0 clubs</span>
+        </div>
+        <div id="clubDetailList" class="club-detail-list"></div>
+        <div class="course-editor">
+          <label class="field">
+            <span>Edit course</span>
+            <select id="courseEditSelect"></select>
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>Country</span>
+              <input id="courseCountry" type="text" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>State / region</span>
+              <input id="courseState" type="text" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Club</span>
+              <input id="courseClub" type="text" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Course name</span>
+              <input id="courseName" type="text" autocomplete="off">
+            </label>
+          </div>
+          <div id="courseHoleEditor" class="course-hole-grid"></div>
+          <div class="action-row">
+            <button id="saveCourseBtn" class="primary" type="button">Save course</button>
+            <button id="deleteCourseBtn" class="secondary" type="button">Delete</button>
+          </div>
+        </div>
+        <p class="source-note">Large golf-club catalog sourced from OpenStreetMap contributors. Each record is a 9-hole set; add more nines under the same club when a club has 27, 36, or more holes. Par/index values are editable and saved on this device.</p>
+      </section>
+    </main>
+
+    <script src="./asia-golf-courses.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
